@@ -1,0 +1,15 @@
+{
+    "name": "backend",
+    "version": "1.0.0",
+    "description": "Backend API",
+    "type": "module",
+    "scripts": {
+        "dev": "NODE_ENV=development node ./main.js",
+        "devw": "SET NODE_ENV=development & node ./main.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.5.0",
+        "express": "^5.1.0"
+    }
+}

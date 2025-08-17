@@ -1,0 +1,13 @@
+{
+  "helloWorld": "Hello World!",
+  "please_fill_input": "please fill this input",
+  "please_select_one": "please select one",
+  "password": "password",
+  "login": "login",
+  "log_in": "log in",
+  "email": "email",
+  "password": "password",
+  "forgotten_password": "forgotten password",
+  "settings": "settings",
+  "language": "language"
+}

@@ -1,0 +1,33 @@
+{
+    "editor.detectIndentation": true,
+    "editor.autoClosingBrackets": "always",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "modificationsIfAvailable",
+    "editor.bracketPairColorization.enabled": true,
+    "files.eol": "\r\n",
+    "editor.rulers": [
+        110
+    ],
+    "editor.tabSize": 4,
+    "html.suggest.html5": true,
+    "html.autoClosingTags": true,
+    "html.format.enable": true,
+    "html.format.preserveNewLines": true,
+    "javascript.format.enable": true,
+    "javascript.format.semicolons": "insert",
+    "javascript.autoClosingTags": true,
+    "javascript.preferences.importModuleSpecifier": "relative",
+    "javascript.preferences.organizeImports": {
+        "caseFirst": "lower"
+    },
+    "javascript.suggest.autoImports": true,
+    "javascript.suggest.completeJSDocs": true,
+    "[css]": {
+        "editor.formatOnSave": false
+    },
+    "[dart]": {
+        "editor.selectionHighlight": false,
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off",
+    }
+}

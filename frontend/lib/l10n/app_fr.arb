@@ -1,0 +1,12 @@
+{
+  "helloWorld": "Bonjour le monde!",
+  "please_fill_input": "renseignez ce champ, s’il vous plaît",
+  "please_select_one": "Choisissez un élément, s’il vous plaît",
+  "login": "connexion",
+  "log_in": "se connecter",
+  "email": "email",
+  "password": "mot de passe",
+  "forgotten_password": "mot de passe oublié",
+  "settings": "configuration",
+  "language": "langue"
+}
