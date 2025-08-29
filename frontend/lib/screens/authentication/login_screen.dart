@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/l10n/app_localizations.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final VoidCallback onLoginSuccess;
+
+  const LoginScreen({super.key, required this.onLoginSuccess});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -17,8 +20,10 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
   bool _obscurePassword = true;
 
+  final storage = FlutterSecureStorage();
 
-  Future<void> _login() async {
+
+  Future<void> _login(BuildContext context) async {
     if (_formKey.currentState!.validate()) {
       String apiBackendUrl = dotenv.env['API_BACKEND_URL'] ?? 'default_url';
       final response = await http.post(
@@ -40,6 +45,9 @@ class _LoginScreenState extends State<LoginScreen> {
               content: Text('Login Successful: ${responseData['token']}'),
             ),
           );
+
+          await storage.write(key: 'auth_token', value: "myTokenFromBackend");
+          widget.onLoginSuccess();
         } else {
           ScaffoldMessenger.of(
             context,
@@ -103,7 +111,9 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           const SizedBox(height: 20),
           ElevatedButton(
-            onPressed: _login,
+            onPressed: () async {
+              await _login(context);
+            },
             child: Text(localizations?.log_in ?? ""),
           ),
         ],

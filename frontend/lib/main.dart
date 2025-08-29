@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:frontend/l10n/app_localizations.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:frontend/l10n/app_localizations.dart';
 import 'package:frontend/main_theme.dart';
 import 'package:frontend/screens/authentication/login_screen.dart';
+import 'package:frontend/screens/crud/list_screen.dart';
 import 'package:frontend/screens/settings/setting_screen.dart';
 
 Future<void> main() async {
@@ -91,10 +92,10 @@ class _MainVisualArchitectureState extends State<MainVisualArchitecture> {
               icon: Icon(Icons.settings, color: Colors.grey),
               label: AppLocalizations.of(context)?.settings ?? "settings",
             ),
-            // NavigationDestination(
-            //   icon: Badge(child: Icon(Icons.notifications_sharp)),
-            //   label: 'Notifications',
-            // ),
+            NavigationDestination(
+              icon: Badge(child: Icon(Icons.notifications_sharp)),
+              label: 'Notifications',
+            ),
             // NavigationDestination(
             //   icon: Badge(label: Text('2'), child: Icon(Icons.messenger_sharp)),
             //   label: 'Messages',
@@ -106,7 +107,15 @@ class _MainVisualArchitectureState extends State<MainVisualArchitecture> {
           Card(
             shadowColor: Colors.transparent,
             margin: const EdgeInsets.all(8.0),
-            child: SizedBox.expand(child: LoginScreen()),
+            child: SizedBox.expand(
+              child: LoginScreen(
+                onLoginSuccess: () {
+                  setState(() {
+                    _pageIndex = 2;
+                  });
+                },
+              ),
+            ),
           ),
           Card(
             shadowColor: Colors.transparent,
@@ -114,6 +123,11 @@ class _MainVisualArchitectureState extends State<MainVisualArchitecture> {
             child: SizedBox.expand(
               child: SettingScreen(onLocaleChange: widget.onLocaleChange),
             ),
+          ),
+          Card(
+            shadowColor: Colors.transparent,
+            margin: const EdgeInsets.all(8.0),
+            child: SizedBox.expand(child: ListScreen()),
           ),
 
           /// Notifications page
@@ -183,7 +197,7 @@ class _MainVisualArchitectureState extends State<MainVisualArchitecture> {
           //   },
           // ),
         ][_pageIndex],
-      )
+      ),
     );
   }
 }
